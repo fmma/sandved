@@ -44,6 +44,9 @@ maps the URL hash to a component in `renderPage()`. The hash is `#page` or
 `#page:anchor`. The part after the colon is an element id on the page, as in
 `#praktisk:q2`.
 
+A visit without a hash first shows the intro overlay, with the festival video
+and a button that opens the site. A URL with a hash skips the overlay.
+
 A new page needs four things: the component file, an import in `sf_app.ts`, a
 case in `renderPage()` and an entry in `menu_items`. A page that is not ready
 stays out of `menu_items`. When other pages link to that page, add its id to

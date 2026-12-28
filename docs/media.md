@@ -36,9 +36,22 @@ On NixOS, `nix shell nixpkgs#libwebp nixpkgs#imagemagick -c` gives `cwebp` and
 `magick`.
 
 The upload needs no login, the file is public at once, and the API has no
-delete. That is why step 4 needs a go. The server reads the whole upload into
-memory, so keep a video well under 100 MB. Transcode it to H.264 in an MP4
-container at 720p first.
+delete. That is why step 4 needs a go.
+
+## Add a video
+
+The server reads the whole upload into memory, so keep a video well under
+100 MB. Transcode it to H.264 at 720p first. `+faststart` lets the browser
+start before the download is complete.
+
+```bash
+ffmpeg -i video.mov -vf scale=720:-2 -c:v libx264 -preset slow -crf 30 \
+    -pix_fmt yuv420p -c:a aac -b:a 112k -movflags +faststart video.mp4
+```
+
+Name and upload the file as an image. The intro overlay in `src/sf_app.ts`
+adds `#t=0.001` to the URL, so that a phone shows the first frame before
+the video plays.
 
 The image for link previews (`og:image` in `index.html`) is a JPEG, 1200 px
 wide. Not every preview service reads WebP.
@@ -58,6 +71,7 @@ copy with `python3 -m http.server`.
 | `7f3129d99fb471685992f9bb960868e0.png` | Top bar, Om, favicon | Logo |
 | `65be6271bd54c5f4edb60ab6b6ccde9a.webp` | Hero | Wide poster 2027 |
 | `df5b9dcc699d32a0968fa8b0af0394c2.jpg` | `og:image` | Wide poster 2027, 1200 px |
+| `bb447ee0f2d32d6358d88b26b2695bc6.mp4` | Intro overlay | Festival video 2027, 720p |
 | `8d8fdc888479fe8d3e9189d4b916c4f2.webp` | Kort | Map of the grounds 2027 |
 | `fcd71a73dc46e14931abb0c096ac8cde.webp` | Praktisk info | Route to the parking at Møllevej 52 |
 | `5a423b285b69157619ee20c55ebf18fb.png` | Kontakt | Road sign |
