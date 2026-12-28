@@ -89,7 +89,7 @@ Keep the details few. The manual asks for a calm layout.
 The structure follows the manual's principle layout for the website (page 6).
 `sf_app.ts` renders, from the top:
 
-1. A forest green top bar with the logo and the name to the left and the menu to the right. The bar sticks to the top of the window. Below 900 px the menu folds into a "Menu" button.
+1. A forest green top bar with the logo and the name to the left and the menu to the right. The bar sticks to the top of the window. Below 1050 px the menu folds into a "Menu" button. That is the width the menu items need to stand on one row. Raise the limit in the stylesheet when a page is added to the menu.
 2. The wide poster as the hero image.
 3. One headline, one line with the dates and the address, and one gold button to Pris og tilmelding. The button is left out on that page.
 4. The page.

@@ -68,7 +68,7 @@ copy with `python3 -m http.server`.
 
 | File | Where | What |
 |---|---|---|
-| `7f3129d99fb471685992f9bb960868e0.png` | Top bar, Om, favicon | Logo |
+| `7f3129d99fb471685992f9bb960868e0.png` | Top bar, Om, Merch, favicon | Logo. Merch offers the same file for download. |
 | `65be6271bd54c5f4edb60ab6b6ccde9a.webp` | Hero | Wide poster 2027 |
 | `df5b9dcc699d32a0968fa8b0af0394c2.jpg` | `og:image` | Wide poster 2027, 1200 px |
 | `bb447ee0f2d32d6358d88b26b2695bc6.mp4` | Intro overlay | Festival video 2027, 720p |
@@ -76,5 +76,8 @@ copy with `python3 -m http.server`.
 | `fcd71a73dc46e14931abb0c096ac8cde.webp` | Praktisk info | Route to the parking at Møllevej 52 |
 | `card` in `src/arbejdsgruppe.ts` | Kontakt, intro thread | One card for each member of the working group. The thread shows the portrait part of the card, cut out in CSS (`.sf-intro-portrait`). |
 | `5a423b285b69157619ee20c55ebf18fb.png` | Kontakt | Road sign |
+| `56736f3d68046f65efaada2f22454ce7.webp` | Merch | Poster with the merch ideas for 2027 |
+| `1c4b3f88fec624a81c1dc5ca34054abc.png` | Merch | Festival poster 2027 for download, 3508 x 4961 px. The delivered file had a black line along the bottom edge, so the bottom 16 rows repeat the row above them. |
+| `28985a2335a3b26b3625bbffc66be6f7.webp` | Merch | Preview of the poster for download, 1000 px wide |
 
 The pages in `pending_pages` still reference their images from 2026.

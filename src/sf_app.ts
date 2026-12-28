@@ -26,7 +26,7 @@ configure({
 });
 
 // Sider med indhold fra 2026. De viser en pladsholder, indtil 2027-indholdet er klar.
-const pending_pages = ['merch', 'program', 'film', 'musik', 'tjanser', 'mad', 'drikkevaremenu'];
+const pending_pages = ['program', 'film', 'musik', 'tjanser', 'mad', 'drikkevaremenu'];
 
 @customElement('sf-app')
 export class sf_app extends LitElement {
@@ -142,9 +142,9 @@ export class sf_app extends LitElement {
             { id: 'kort', title: 'Kort' },
             { id: 'sang', title: 'Sang' },
             { id: 'tilmeld', title: 'Pris og Tilmelding' },
+            { id: 'merch', title: 'Merch' },
             { id: 'kontakt', title: 'Kontakt' },
             // Skjult indtil indhold er klar (se også pending_pages):
-            // { id: 'merch', title: 'Merch' },
             // { id: 'program', title: 'Program' },
             // { id: 'film', title: 'Film' },
             // { id: 'musik', title: 'Musik' },
