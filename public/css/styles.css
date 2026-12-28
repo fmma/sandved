@@ -323,6 +323,75 @@ a:focus {
     text-align: center;
     white-space: normal;
 }
+/* Pristabel: mørk hovedrække og gylden række for hele festivalen */
+.sf-prices {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 0.4em;
+}
+.sf-prices th,
+.sf-prices td {
+    padding: 0.6em 0.3em;
+    font-family: var(--sf-font-sub);
+    text-align: center;
+    vertical-align: middle;
+}
+.sf-prices th:first-child {
+    width: 40%;
+    padding-left: 0.7em;
+    text-align: left;
+}
+.sf-prices thead th {
+    font-size: var(--sf-text-s);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sf-cream);
+    background: var(--sf-forest);
+}
+.sf-prices tbody th {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.sf-prices small {
+    display: block;
+    font-family: var(--sf-font-body);
+    font-size: var(--sf-text-s);
+    font-weight: 400;
+    text-transform: none;
+}
+.sf-prices td {
+    font-size: var(--sf-text-l);
+    font-weight: 700;
+    white-space: nowrap;
+}
+.sf-prices tbody tr:first-child > * {
+    background: var(--sf-gold);
+}
+.sf-prices thead th:first-child,
+.sf-prices tbody tr:first-child > :first-child {
+    border-radius: 0.4em 0 0 0.4em;
+}
+.sf-prices thead th:last-child,
+.sf-prices tbody tr:first-child > :last-child {
+    border-radius: 0 0.4em 0.4em 0;
+}
+.sf-prices tbody tr:last-child > * {
+    border-top: 1px solid var(--sf-olive);
+}
+.sf-content .sf-prices-note {
+    margin-top: 0.3em;
+    font-size: var(--sf-text-s);
+    text-align: center;
+    color: var(--sf-green);
+}
+@media (max-width: 500px) {
+    .sf-prices td { font-size: var(--sf-text-m); }
+}
+@media (max-width: 350px) {
+    .sf-prices td { font-size: var(--sf-text-s); }
+}
 .sf-map {
     display: block;
     margin: 1em auto 0 auto;
