@@ -272,6 +272,42 @@ a:focus {
     border-radius: 1.5em;
     box-shadow: 0 4px 24px #0001;
 }
+/* Kortets forklaring som tekst: skovgrøn tekst og gyldne nummermarkører */
+.sf-map-legend-card {
+    width: calc(100% - 1.5em);
+    min-height: 0;
+}
+.sf-map-legend {
+    list-style: none;
+    counter-reset: sf-map;
+    columns: 2;
+    column-gap: 1.5em;
+    margin: 0;
+    padding: 0;
+}
+.sf-map-legend li {
+    counter-increment: sf-map;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-bottom: 0.6em;
+    break-inside: avoid;
+}
+.sf-map-legend li::before {
+    content: counter(sf-map);
+    flex: 0 0 1.9em;
+    height: 1.9em;
+    line-height: 1.9em;
+    font-family: var(--sf-font-sub);
+    font-weight: 700;
+    text-align: center;
+    color: var(--sf-forest);
+    background: var(--sf-gold);
+    border-radius: 50%;
+}
+@media (max-width: 500px) {
+    .sf-map-legend { columns: 1; }
+}
 .sf-plakat {
     display: block;
     margin: 1em auto 0 auto;
