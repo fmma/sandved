@@ -841,7 +841,7 @@ export class sf_tjanser extends LitElement {
             // Tid vandret: timer som kolonner, dage (+ fælles) som rækker.
             const COLW = 6;    // em pr. time
             const LANEH = 3.6; // em pr. bane
-            const lineBg = `repeating-linear-gradient(to right, transparent, transparent calc(${COLW}em - 1px), #f3dde6 ${COLW}em)`;
+            const lineBg = `repeating-linear-gradient(to right, transparent, transparent calc(${COLW}em - 1px), var(--sf-sand) ${COLW}em)`;
             const track = (label: string, items: CalItem[], cls: string) => html`
                 <div class="sf-cal2-dayhead ${cls}">${label}</div>
                 <div class="sf-cal2-dayrow ${cls}" style="width:${span * COLW}em; height:${laneCount(items) * LANEH}em; background-image:${lineBg};">
@@ -866,7 +866,7 @@ export class sf_tjanser extends LitElement {
         // Tid lodret: hver dag som sin egen kalender, stablet under hinanden.
         // Hver dag beregner sin egen tidsakse, så en dag fylder det samme som når den vises alene.
         const ROWH = 3.4; // em pr. time
-        const lineBg = `repeating-linear-gradient(to bottom, transparent, transparent calc(${ROWH}em - 1px), #f3dde6 ${ROWH}em)`;
+        const lineBg = `repeating-linear-gradient(to bottom, transparent, transparent calc(${ROWH}em - 1px), var(--sf-sand) ${ROWH}em)`;
         // Fælles-kolonnen krymper til at passe det længste event-navn.
         const evNames = this.program.flatMap(d => d.schedule.flatMap(s => s.tasks.filter(t => t.event === true).map(t => t.task_name)));
         const evMaxLen = evNames.length ? Math.max(...evNames.map(n => n.length)) : 0;

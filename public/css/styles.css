@@ -427,7 +427,7 @@ a:focus {
 .sf-subnav a:hover,
 .sf-subnav a:focus {
     background: var(--sf-green);
-    color: #fff;
+    color: var(--sf-cream);
     outline: none;
 }
 @media (max-width: 700px) {
@@ -478,7 +478,7 @@ a:focus {
     font-weight: bold;
 }
 .sf-activity {
-    color: #fff;
+    color: var(--sf-cream);
     background: var(--sf-green);
     padding: 0.1em 0.5em;
     border-radius: 0.4em;
@@ -486,11 +486,9 @@ a:focus {
     font-weight: bold;
     letter-spacing: 0.04em;
     box-shadow: 0 2px 8px #39513a33;
-    text-shadow: 0 1px 4px #39513a44;
     transition: background 0.3s, color 0.3s;
     display: inline-block;
     vertical-align: middle;
-    font-family: 'Merriweather', 'Times New Roman', Times, serif;
 }
 
 .sf-search-hit {
@@ -574,7 +572,7 @@ body {
     box-shadow: 0 4px 24px #39513a15;
 }
 .sf-program-table th, .sf-program-table td {
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--sf-sand);
     padding: 0.5em 1em;
     text-align: left;
 }
@@ -663,8 +661,10 @@ body {
 .sf-suggest-btn {
     background: var(--sf-gold);
     color: var(--sf-forest);
-    font-size: 1em;
-    font-weight: bold;
+    font-family: var(--sf-font-sub);
+    font-size: var(--sf-text-s);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     border: none;
     border-radius: 0.3em;
     padding: 0.5em 1.2em;
@@ -680,7 +680,7 @@ body {
 }
 .sf-suggest-note {
     font-size: 0.9em;
-    color: #555;
+    color: var(--sf-green);
     max-width: 700px;
 }
 .sf-view-toggle {
@@ -750,7 +750,7 @@ body {
     box-sizing: border-box;
     color: var(--sf-green);
     font-weight: bold;
-    border: 1px solid #dfd0ae;
+    border: 1px solid var(--sf-sand);
     white-space: nowrap;
 }
 /* Kun labelteksten skaleres ned; cellens em-mål må matche kalendergitteret. */
@@ -798,7 +798,7 @@ body {
 .sf-cal-time {
     font-weight: normal;
     font-size: 0.82em;
-    color: #8a8a8a;
+    color: var(--sf-green);
     white-space: nowrap;
 }
 /* Stablet visning: hver dag som sin egen kalender under hinanden. */
@@ -813,27 +813,27 @@ body {
     max-width: 60em;
     margin: 0 auto 1em;
     padding: 0.5em 0.9em;
-    background: #fff3e6;
-    border: 1px solid #e8a35c;
+    background: var(--sf-sand);
+    border: 1px solid var(--sf-wheat);
     border-radius: 0.5em;
-    color: #7a4a10;
+    color: var(--sf-forest);
     font-size: 0.92em;
 }
 /* Fælles dagsprogram-spor (måltider, flaghejsning) skiller sig ud fra tjanserne. */
 .sf-cal2-eventtrack.sf-cal2-dayhead {
-    background: #ffe4cc;
-    color: #b85c00;
+    background: var(--sf-gold);
+    color: var(--sf-forest);
 }
 .sf-cal2-eventtrack.sf-cal2-daycol,
 .sf-cal2-eventtrack.sf-cal2-dayrow {
-    background-color: #fff8f1;
+    background-color: var(--sf-cream);
 }
 .sf-cal2-eventtrack .sf-cal-card {
-    background: #ffedd9;
-    border-color: #e8a35c;
+    background: var(--sf-sand);
+    border-color: var(--sf-gold);
 }
 .sf-cal2-eventtrack .sf-cal-card-title {
-    color: #b85c00;
+    color: var(--sf-forest);
 }
 
 
@@ -890,12 +890,12 @@ input[type="search"]::-webkit-search-cancel-button {
     --ol-color: var(--sf-green);
     width: min(88vw, 980px);
 }
-.ol-hovdingebold { --ol-color: #e74633; }
-.ol-petang      { --ol-color: #9260b1; }
-.ol-daasekast   { --ol-color: #dd9f15; }
-.ol-stafet      { --ol-color: #f38f14; }
-.ol-tovtraek    { --ol-color: #459625; }
-.ol-synkron     { --ol-color: #2789cd; }
+.ol-hovdingebold { --ol-color: var(--sf-terracotta); }
+.ol-petang      { --ol-color: var(--sf-midnight); }
+.ol-daasekast   { --ol-color: var(--sf-gold); }
+.ol-stafet      { --ol-color: var(--sf-wheat); }
+.ol-tovtraek    { --ol-color: var(--sf-green); }
+.ol-synkron     { --ol-color: var(--sf-petrol); }
 
 .ol-head {
     display: flex;
@@ -911,10 +911,12 @@ input[type="search"]::-webkit-search-cancel-button {
     object-fit: contain;
 }
 .ol-head-text { min-width: 0; }
+/* Aktivitetens farve bruges kun til flader og kanter. De lyse farver kan ikke bære tekst. */
 .ol-title {
-    color: var(--ol-color);
-    font-family: 'Fredoka', 'Montserrat', sans-serif;
-    font-weight: 600;
+    color: var(--sf-forest);
+    font-family: var(--sf-font-title);
+    font-weight: 400;
+    text-transform: uppercase;
     font-size: 2.1em;
     line-height: 1.05;
     margin: 0;
@@ -930,16 +932,16 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 .ol-clock::before { content: "🕐 "; }
 .ol-star {
-    color: #444;
+    color: var(--sf-forest);
 }
 .ol-star::before {
     content: "★ ";
-    color: #f5a623;
+    color: var(--sf-gold);
 }
 
 .ol-loc {
     margin: 0 0 0.9em;
-    color: #5a5a5a;
+    color: var(--sf-green);
     font-style: italic;
 }
 
@@ -967,8 +969,8 @@ input[type="search"]::-webkit-search-cancel-button {
     width: 100%;
     height: auto;
     border-radius: 0.6em;
-    border: 2px solid #00000014;
-    box-shadow: 0 2px 12px #0000001a;
+    border: 2px solid #15231b14;
+    box-shadow: 0 2px 12px #15231b1a;
 }
 
 /* Tonet panel i højre kolonne (fx synkronsvømningens pointkategorier) */
@@ -976,13 +978,13 @@ input[type="search"]::-webkit-search-cancel-button {
     flex: 1 1 300px;
     min-width: 250px;
     align-self: stretch;
-    background: color-mix(in srgb, var(--ol-color) 10%, #fff);
-    border: 2px solid color-mix(in srgb, var(--ol-color) 30%, #fff);
+    background: color-mix(in srgb, var(--ol-color) 10%, var(--sf-paper));
+    border: 2px solid color-mix(in srgb, var(--ol-color) 30%, var(--sf-paper));
     border-radius: 0.7em;
     padding: 0.4em 1.1em 0.9em;
 }
 .ol-panel h5 {
-    color: var(--ol-color);
+    color: var(--sf-forest);
     font-size: 1.15em;
     margin: 0.7em 0 0.4em;
 }
@@ -999,13 +1001,13 @@ input[type="search"]::-webkit-search-cancel-button {
     height: auto;
     margin: 0.9em auto 0.2em;
     border-radius: 0.5em;
-    border: 1px solid #00000014;
+    border: 1px solid #15231b14;
 }
 .ol-figure figcaption,
 .ol-figcap {
     text-align: center;
     font-size: 0.85em;
-    color: #666;
+    color: var(--sf-green);
     margin-top: 0.2em;
 }
 
@@ -1013,9 +1015,9 @@ input[type="search"]::-webkit-search-cancel-button {
 .ol-footer {
     margin-top: 1.3em;
     padding-top: 0.9em;
-    border-top: 2px solid color-mix(in srgb, var(--ol-color) 30%, #fff);
+    border-top: 2px solid color-mix(in srgb, var(--ol-color) 30%, var(--sf-paper));
     font-size: 0.93em;
-    color: #444;
+    color: var(--sf-forest);
 }
 .ol-footer p { margin: 0.5em 0; }
 
@@ -1075,7 +1077,7 @@ input[type="search"]::-webkit-search-cancel-button {
     border: 2px solid var(--sf-green);
     border-radius: 0.5em;
     background: var(--sf-paper);
-    color: #333;
+    color: var(--sf-forest);
     cursor: pointer;
     box-shadow: 0 2px 8px #39513a20;
     transition: border-color 0.2s;
@@ -1227,7 +1229,7 @@ input[type="search"]::-webkit-search-cancel-button {
     top: 0;
     width: 50%;
     height: 100vh;
-    background: linear-gradient(180deg, var(--sf-green) 0%, #223424 50%, var(--sf-forest) 100%);
+    background: linear-gradient(180deg, var(--sf-green) 0%, var(--sf-forest) 100%);
     z-index: 1001;
     box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
     pointer-events: none;
