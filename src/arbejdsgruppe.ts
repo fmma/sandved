@@ -16,7 +16,7 @@ export const arbejdsgruppe = [
         n: 'Oanh', tlf: '52525283', email: 'Oanh.Mi.Thai@gmail.com',
         role: 'Driftschef for organiseret kaos',
         quote: 'Jeg holder styr på detaljerne, så andre kan slippe tøjlerne.',
-        card: 'c6383cd323ce1d11c1f8fbade24fe466.webp',
+        card: 'a324c397cf5af8cb1e8437ddd4250f9c.webp',
     },
     {
         n: 'Simon', tlf: '21275231', email: 'simonfunkyberg@gmail.com',

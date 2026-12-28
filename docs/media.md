@@ -74,7 +74,7 @@ copy with `python3 -m http.server`.
 | `bb447ee0f2d32d6358d88b26b2695bc6.mp4` | Intro overlay | Festival video 2027, 720p |
 | `8d8fdc888479fe8d3e9189d4b916c4f2.webp` | Kort | Map of the grounds 2027. `src/sf_map.ts` repeats the legend as text. Update the list when the map changes. |
 | `fcd71a73dc46e14931abb0c096ac8cde.webp` | Praktisk info | Route to the parking at Møllevej 52 |
-| `card` in `src/arbejdsgruppe.ts` | Kontakt, intro thread | One card for each member of the working group. The thread shows the portrait part of the card, cut out in CSS (`.sf-intro-portrait`). |
+| `card` in `src/arbejdsgruppe.ts` | Kontakt, intro thread | One card for each member of the working group. The thread shows the portrait part of the card, cut out in CSS (`.sf-intro-portrait`). Oanh's card is retouched: the delivered draft had "organiseretkaos" as one word. |
 | `5a423b285b69157619ee20c55ebf18fb.png` | Kontakt | Road sign |
 | `56736f3d68046f65efaada2f22454ce7.webp` | Merch | Poster with the merch ideas for 2027 |
 | `1c4b3f88fec624a81c1dc5ca34054abc.png` | Merch | Festival poster 2027 for download, 3508 x 4961 px. The delivered file had a black line along the bottom edge, so the bottom 16 rows repeat the row above them. |
