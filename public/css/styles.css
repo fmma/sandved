@@ -255,13 +255,62 @@ a:focus {
 }
 .sf-footer {
     align-self: stretch;
-    padding: 1.2em 1em;
-    font-family: var(--sf-font-sub);
-    letter-spacing: 0.12em;
+    padding: 1.5em 1.2em;
+    font-size: var(--sf-text-s);
+    line-height: 1.5;
     text-align: center;
-    text-transform: uppercase;
     color: var(--sf-cream);
     background: var(--sf-forest);
+}
+.sf-footer p {
+    margin: 0 0 0.8em 0;
+}
+.sf-footer em {
+    font-size: var(--sf-text-m);
+}
+.sf-footer-head,
+.sf-footer-name {
+    font-family: var(--sf-font-sub);
+    font-size: var(--sf-text-l);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.sf-footer-base {
+    max-width: 900px;
+    margin: 1.5em auto 0 auto;
+    padding-top: 1.5em;
+    border-top: 1px solid var(--sf-green);
+}
+.sf-footer .sf-footer-copy {
+    margin: 1.2em 0 0 0;
+    font-family: var(--sf-font-sub);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+/* Den almindelige linkfarve og dens hover er mørke. De ses ikke på skovgrøn. */
+.sf-footer a {
+    color: var(--sf-cream);
+}
+.sf-footer a:hover,
+.sf-footer a:focus {
+    color: var(--sf-gold);
+}
+.sf-fb-icon {
+    flex: none;
+    width: 1.4em;
+    height: 1.4em;
+}
+.sf-fb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--sf-text-m);
+    font-weight: 700;
+    text-decoration: none;
+}
+.sf-fb-link .sf-fb-icon {
+    color: var(--sf-gold);
 }
 .sf-map {
     display: block;

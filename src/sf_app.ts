@@ -19,6 +19,7 @@ import './sf_musik.js';
 import './sf_sang.js';
 
 import { configure } from '@fmma-npm/http-client';
+import { facebook_group, facebook_icon } from './facebook.js';
 
 configure({
     host: 'https://snesl.dk',
@@ -179,7 +180,7 @@ export class sf_app extends LitElement {
                     <img src="https://snesl.dk/media/65be6271bd54c5f4edb60ab6b6ccde9a.webp" alt="Festivalen Ved Verdens Ende, fra onsdag den 28. juli til lørdag den 31. juli 2027" class="sf-hero" />
                     <div class="sf-lead">
                         <div>
-                            <h2>Der hvor himlen møder jorden</h2>
+                            <h2>Hvor himlen møder jorden</h2>
                             <p>28. - 31. juli 2027 på Møllevej 44 i Sandved</p>
                         </div>
                         ${this.page === 'tilmeld' ? '' : html`<a class="sf-btn" href="#tilmeld" @click=${this.on_nav_click}>Pris og tilmelding</a>`}
@@ -188,7 +189,17 @@ export class sf_app extends LitElement {
                 <div id="sf-content-anchor"></div>
                     ${this.renderPage()}
                 <div class="sf-horizon" aria-hidden="true"><span></span><span></span></div>
-                <footer class="sf-footer">Ved Verdens Ende Festival 2027</footer>
+                <footer class="sf-footer">
+                    <p class="sf-footer-head">Fællesskabet lever videre</p>
+                    <p><em>Langt fra alting. Tæt på hinanden.</em></p>
+                    <p>Del billeder, minder og forventningsglæde i vores lukkede Facebook-gruppe - også mellem festivalerne.</p>
+                    <a class="sf-fb-link" href=${facebook_group}>${facebook_icon} Find os på Facebook</a>
+                    <div class="sf-footer-base">
+                        <p class="sf-footer-name">Festivalen Ved Verdens Ende</p>
+                        <p><em>Hvor himlen møder jorden</em></p>
+                        <p class="sf-footer-copy">&copy; 2027 Festivalen Ved Verdens Ende</p>
+                    </div>
+                </footer>
             </div>
             ${this.showLanding ? html`
                 <div class="sf-landing ${this.curtainsOpening ? 'curtains-opening' : ''}">

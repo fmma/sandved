@@ -93,7 +93,7 @@ The structure follows the manual's principle layout for the website (page 6).
 2. The wide poster as the hero image.
 3. One headline, one line with the dates and the address, and one gold button to Pris og tilmelding. The button is left out on that page.
 4. The page.
-5. The sun and the hills, then the footer.
+5. The sun and the hills, then the footer. The footer is forest green with centred cream text, as in the working group's sketch. It holds a short text about the community with a link to the Facebook group, then a line, the festival name, the tagline and the copyright line. Only the Facebook icon is gold.
 
 A page puts its text in a `.sf-content` card and starts with an `h3` title. A
 page that is only an image (the map, a poster) uses `.sf-content-special`.

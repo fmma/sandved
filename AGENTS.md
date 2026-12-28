@@ -50,6 +50,8 @@ a message thread (`src/sf_intro.ts`). Each step ends with a "Kom ind" button,
 and the second one opens the site. A URL with a hash skips the overlay.
 `src/arbejdsgruppe.ts` holds the working group's names, contact details,
 quotes and card images, for the thread and for the Kontakt page.
+`src/facebook.ts` holds the link to the festival's Facebook group and the
+Facebook icon, for the footer and the pages.
 
 A new page needs four things: the component file, an import in `sf_app.ts`, a
 case in `renderPage()` and an entry in `menu_items`. A page that is not ready
