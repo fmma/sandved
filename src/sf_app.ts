@@ -23,6 +23,9 @@ configure({
     host: 'https://snesl.dk',
 });
 
+// Sider med indhold fra 2026. De viser en pladsholder, indtil 2027-indholdet er klar.
+const pending_pages = ['merch', 'program', 'film', 'musik', 'tjanser', 'mad', 'drikkevaremenu'];
+
 @customElement('sf-app')
 export class sf_app extends LitElement {
 
@@ -62,17 +65,17 @@ export class sf_app extends LitElement {
             { id: 'om', title: 'Om' },
             { id: 'praktisk', title: 'Praktisk Info' },
             { id: 'kort', title: 'Kort' },
-            { id: 'merch', title: 'Merch' },
-            { id: 'program', title: 'Program' },
-            { id: 'film', title: 'Film' },
-            { id: 'musik', title: 'Musik' },
             { id: 'sang', title: 'Sang' },
-            { id: 'tjanser', title: 'Tjanser' },
-            { id: 'mad', title: 'Mad' },
-            { id: 'drikkevaremenu', title: 'Drikkevaremenu' },
             { id: 'tilmeld', title: 'Pris og Tilmelding' },
             { id: 'kontakt', title: 'Kontakt' },
-            // Skjult indtil indhold er klar:
+            // Skjult indtil indhold er klar (se også pending_pages):
+            // { id: 'merch', title: 'Merch' },
+            // { id: 'program', title: 'Program' },
+            // { id: 'film', title: 'Film' },
+            // { id: 'musik', title: 'Musik' },
+            // { id: 'tjanser', title: 'Tjanser' },
+            // { id: 'mad', title: 'Mad' },
+            // { id: 'drikkevaremenu', title: 'Drikkevaremenu' },
             // { id: 'feedback', title: 'Feedback' },
             // { id: 'media', title: 'Billeder og Videoer' },
             // { id: 'archive', title: 'Arkiv' },
@@ -86,10 +89,15 @@ export class sf_app extends LitElement {
 
         return html`
             <div class="sf-app">
-                <h1 @click=${() => window.location.hash = ''} style="cursor:pointer;">Ved Verdens Ende</h1>
-                <img src="https://snesl.dk/media/7f3129d99fb471685992f9bb960868e0.png" alt="Festival Logo" class="sf-logo" />
+                <header class="sf-topbar">
+                    <h1 @click=${() => window.location.hash = ''}>
+                        <img src="https://snesl.dk/media/7f3129d99fb471685992f9bb960868e0.png" alt="" class="sf-logo" />
+                        Ved Verdens Ende
+                    </h1>
+                    <span class="sf-topbar-date">28. - 31. juli 2027</span>
+                </header>
+                <img src="https://snesl.dk/media/65be6271bd54c5f4edb60ab6b6ccde9a.webp" alt="Festivalen Ved Verdens Ende, fra onsdag den 28. juli til lørdag den 31. juli 2027" class="sf-hero" />
                 <h2>Der Hvor Himlen Møder Jorden</h2>
-                <h3>22. - 25. juli 2026</h3>
                 <div id="sf-content-anchor"></div>
                 <nav class="sf-nav">
                     <ul>
@@ -97,7 +105,7 @@ export class sf_app extends LitElement {
                     </ul>
                 </nav>
                     ${this.renderPage()}
-                <footer class="sf-footer">Ved Verdens Ende Festival 2026</footer>
+                <footer class="sf-footer">Ved Verdens Ende Festival 2027</footer>
             </div>`;
     }
 
@@ -108,6 +116,14 @@ export class sf_app extends LitElement {
 
 
     private renderPage() {
+        if (pending_pages.includes(this.page)) {
+            return html`
+                <div class="sf-content">
+                    <h3>Kommer snart</h3>
+                    <p>Denne side bliver opdateret, når indholdet for 2027 er klar.</p>
+                </div>
+            `;
+        }
         switch (this.page) {
             case 'om':
                 return html`<sf-about></sf-about>`;

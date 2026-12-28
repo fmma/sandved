@@ -190,7 +190,7 @@ export class sf_sang extends LitElement {
                 <details class="sf-song-archive">
                     <summary>Festivalsang 2025 – Lidt i Fem</summary>
                     <div class="sf-song">
-                        <p style="font-size:2em; font-weight:bold; color:#d72660; text-align:center; letter-spacing:0.1em;">
+                        <p style="font-size:2em; font-weight:bold; color:var(--sf-terracotta); text-align:center; letter-spacing:0.1em;">
                             Am&nbsp;&nbsp;F&nbsp;&nbsp;Dm&nbsp;&nbsp;G
                         </p>
                         <p>

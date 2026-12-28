@@ -9,11 +9,11 @@ export class sf_map extends LitElement {
         return html`
 
             <div class="sf-content">
-                <p><em>Festivalen afholdes 22. - 25. juli 2026 på Møllevej 44 i Sandved.</em></p>
+                <p><em>Festivalen afholdes 28. - 31. juli 2027 på Møllevej 44 i Sandved.</em></p>
                 <p><em>Kortet kan ændres.</em></p>
             </div>
             <div class="sf-content-special">
-                <img src="https://snesl.dk/media/4eb402498ce388a029615493b0df48cd.webp" alt="Festivalkort" class="sf-map" />
+                <img src="https://snesl.dk/media/8d8fdc888479fe8d3e9189d4b916c4f2.webp" alt="Festivalkort" class="sf-map" />
             </div>
         `;
     }

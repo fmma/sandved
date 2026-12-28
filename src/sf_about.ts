@@ -8,7 +8,7 @@ export class sf_about extends LitElement {
 
 
     private getCountdown() {
-        const target = new Date(2026, 6, 22, 9, 0, 0, 0); // July 22, 2026
+        const target = new Date(2027, 6, 28, 9, 0, 0, 0); // July 28, 2027
         const now = new Date();
         const diff = target.getTime() - now.getTime();
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -43,38 +43,23 @@ export class sf_about extends LitElement {
 
     render() {
 
-        // Hype countdown banner
-        const { days, hours, minutes, seconds } = this.countdown;
-        const countdownBanner = html`
-            <div style="
-                font-size: 2.2em;
-                font-weight: bold;
-                font-variant-numeric: tabular-nums;
-                color: #fff;
-                background: linear-gradient(90deg, #d72660 0%, #1b998b 100%);
-                text-align: center;
-                margin: 0 0 1em 0;
-                padding: 0.5em 0;
-                letter-spacing: 0.05em;
-                border-radius: 0.5em;
-                box-shadow: 0 2px 12px #d7266040;
-                text-shadow: 2px 2px 8px #d7266040;
-            ">
-            ${days} dage tilbage
-            </div>
-        `;
+        const { days } = this.countdown;
+        const countdownBanner = html`<div class="sf-countdown">${days} dage tilbage</div>`;
 
         return html`
             <div class="sf-content">
                 <h3>Om Festivalen</h3>
 
             ${countdownBanner}
-            
-                <p><em>Festivalen afholdes 22. - 25. juli 2026 på Møllevej 44 i Sandved.</em></p>
-                <p>Efter en fantastisk debut i 2025 gentager vi successen! Dette er andet år festivalen afholdes, og vi glæder os til endnu en omgang med god stemning, musik og fællesskab.</p>
-                <p>Vi håber I vil komme og være med til at lave en fantastisk non-profit sommerfestival for børn og voksne i Sandved. Sif og Michael bor på et stort landsted med masser af plads til musik, aktiviteter, telte, sjov og ballade. Vi strikker et fedt program sammen, så alle aldre og typer kan få de mest hyggelige dage sammen.</p>
 
-                <p> Der kommer til at være musikscene, pool, bålsted og hyggeligt samvær. Vi opfordrer alle til at bidrage med indslag og ideer. Vores håb er nogle skønne dage med højt til loftet og solskin i fantastisk selskab med hyggelige og sjove aktiviteter. Så kom og slå teltet op og nyd 4 dage i de bedste omgivelser.</p>
+                <p><em>Festivalen afholdes 28. - 31. juli 2027 på Møllevej 44 i Sandved.</em></p>
+                <p>Ved Verdens Ende er vores lille, hyggelige familiefestival, hvor børn og voksne mødes til fire dage fyldt med musik, fællesskab, skøre indslag, afslapning og masser af festivalstemning.</p>
+                <p>Festivalen så dagens lys i 2025, og i 2027 samles vi for tredje gang hjemme hos Sif og Michael på deres landsted i Sandved. Her er der masser af plads til telte, musik, pool, bål, leg, sjov og ballade - og alt det andet, der hører en rigtig sommerfestival til.</p>
+                <p>Ved Verdens Ende er en non-profit festival, som vi skaber i fællesskab. Vi sørger for rammerne og strikker et fedt program sammen, men det er alle jer, der er med til at gøre festivalen til noget helt særligt. Hvad enten du har lyst til at spille musik, arrangere en aktivitet, stå for et sjovt indslag eller bidrage med en skør idé, er der plads til det.</p>
+                <p>Her er der højt til loftet, plads til forskelligheder og mulighed for både at kaste sig ud i alle festivalens aktiviteter eller bare læne sig tilbage og nyde stemningen.</p>
+                <p>Ved Verdens Ende handler om at skabe minder, dyrke fællesskabet og nyde sommeren sammen. Om at grine, danse, synge, snakke og glemme hverdagens travlhed for en stund.</p>
+                <p>Så pak teltet, find festivalhumøret frem, og kom med til fire skønne dage med sol på næsen og verdens bedste selskab.</p>
+                <p><strong>Vi glæder os til at se jer Ved Verdens Ende!</strong></p>
 
                 <img src="https://snesl.dk/media/7f3129d99fb471685992f9bb960868e0.png" alt="Festival Logo" class="sf-logo-inline" />
             </div>

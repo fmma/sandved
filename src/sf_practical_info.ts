@@ -10,7 +10,7 @@ export class sf_practical_info extends LitElement {
             <div class="sf-content">
                 <h3>Praktisk Information</h3>
                 
-                <p><em>Festivalen afholdes 22. - 25. juli 2026 på Møllevej 44 i Sandved.</em></p>
+                <p><em>Festivalen afholdes 28. - 31. juli 2027 på Møllevej 44 i Sandved.</em></p>
                 <h4 id="praktisk:faq"> Ofte stillede spørgsmål </h4>                
                 <nav class="sf-subnav">
                     <ul>
@@ -50,7 +50,7 @@ export class sf_practical_info extends LitElement {
                 <p>
                 Der vil være mulighed for at blive kørt tilbage til festivalen, når man skal hen med sin bil.
                 </p>
-                <img src="https://snesl.dk/media/0f09298878a6bad564503e3ddbc87e22.jpg" alt="Kort over parkeringsplads på Møllevej 52" class="sf-logo-inline" />
+                <img src="https://snesl.dk/media/fcd71a73dc46e14931abb0c096ac8cde.webp" alt="Rute fra Møllevej 44 til parkeringspladsen på Møllevej 52" class="sf-route" />
 
                 <a href="#praktisk:faq">Tilbage til toppen</a>
                 <h4 id="praktisk:offentlig"> Kan man komme dertil med offentlig transport? </h4>
@@ -58,7 +58,7 @@ export class sf_practical_info extends LitElement {
                 Offentlig transport er lidt svært til Verdens Ende.
                 </p>
                 <p>
-                Alle dage vil det være muligt at blive kørt til/fra busstationen i Spjellerup frem til klokken 11. I skal bare give os besked dagen i forvejen, så vi kan koordinere, hvis der er flere der skal hentes eller afsted.
+                Alle dage vil det være muligt at blive kørt til/fra busstationen i Fuglebjerg frem til klokken 11. I skal bare give os besked dagen i forvejen, så vi kan koordinere, hvis der er flere der skal hentes eller afsted.
                 </p>
                 <p>
                 Efter kl 11 kan vi desværre ikke hente eller bringe længere. Men det er muligt at gå eller tage en taxa.
@@ -130,12 +130,12 @@ Hver dag vil der være flere planlagte aktiviteter. Man kan blive bedt om at væ
                 <a href="#praktisk:faq">Tilbage til toppen</a>
                 <h4 id="praktisk:q10">Hvad skal jeg drikke?</h4>
                 <p>
-                I baren kan man købe øl, sodavand, cider og vin med stregsystem til indkøbspris. Se barmenuen <a href="#drikkevaremenu">her</a>.
+                I baren kan man købe øl, sodavand, cider og vin med stregsystem til indkøbspris. Se bar-menuen <a href="#drikkevaremenu">her</a>.
                 </p>
                 <a href="#praktisk:faq">Tilbage til toppen</a>
                 <h4 id="praktisk:q11">Kan jeg lade min telefon op?</h4>
                 <p>
-                Ja, der vil være mulighed for at lade telefoner op i TV-stuen.
+                Ja, der vil være mulighed for at lade telefoner op i Biograf-stuen.
                 </p>
                 <a href="#praktisk:faq">Tilbage til toppen</a>
             </div>

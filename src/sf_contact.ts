@@ -6,12 +6,10 @@ export class sf_contact extends LitElement {
     renderRoot = this;
 
     contact = [
-        { n: 'Frederik', tlf: '20724383', email: 'frederik.meisner@gmail.com' },
-        { n: 'Nikoline', tlf: '51927986', email: 'nikoline.petersen@live.com' },
         { n: 'Sif', tlf: '51893559', email: 'wogsteen@gmail.com' },
         { n: 'Michael', tlf: '53581406', email: 'pumbas71@hotmail.com' },
-        { n: 'Janne', tlf: '31228832', email: 'janne_meisner@hotmail.com' },
-        { n: 'Morten', tlf: '31169995', email: 'bazze8@hotmail.com' },
+        { n: 'Oanh', tlf: '52525283', email: 'Oanh.Mi.Thai@gmail.com' },
+        { n: 'Simon', tlf: '21275231', email: 'simonfunkyberg@gmail.com' },
     ]
 
     im_highway_sign = '5a423b285b69157619ee20c55ebf18fb.png'
@@ -27,7 +25,10 @@ export class sf_contact extends LitElement {
         return html`
             <div class="sf-content">
                 <h3>Kontakt</h3>
-                <p>Har du spørgsmål eller kommentarer, så kontakt os venligst.</p>
+                <p>Har du spørgsmål, gode idéer eller brug for hjælp? Så er du altid velkommen til at kontakte en af os.</p>
+                <h4>Arbejdsgruppen bag Ved Verdens Ende</h4>
+                <p><em>Fire mennesker. Én festival. Ingen garanti for, at alt går efter planen.</em></p>
+                <p>Bag dette års festival står fire ildsjæle med forskellige kompetencer, ansvarsområder og en fælles ambition om at skabe en fantastisk festival.</p>
                 <ul>
                     ${this.render_contacts()}
                 </ul>
