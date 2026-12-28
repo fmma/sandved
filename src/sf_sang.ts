@@ -75,6 +75,7 @@ export class sf_sang extends LitElement {
 
         return html`
             <div class="sf-content">
+                <h3>Sang</h3>
                 <div class="sf-song">
                     <p>
                         <strong>Melodi</strong>: En Drøm om et menneske
@@ -190,7 +191,7 @@ export class sf_sang extends LitElement {
                 <details class="sf-song-archive">
                     <summary>Festivalsang 2025 – Lidt i Fem</summary>
                     <div class="sf-song">
-                        <p style="font-size:2em; font-weight:bold; color:var(--sf-terracotta); text-align:center; letter-spacing:0.1em;">
+                        <p class="sf-song-chords">
                             Am&nbsp;&nbsp;F&nbsp;&nbsp;Dm&nbsp;&nbsp;G
                         </p>
                         <p>

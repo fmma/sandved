@@ -48,30 +48,55 @@ export class sf_app extends LitElement {
     @state()
     private curtainsOpening: boolean = false;
 
+    // Kun på smalle skærme, hvor menuen foldes ud under topbjælken.
+    @state()
+    private menuOpen: boolean = false;
+
     constructor() {
         super();
         if ('scrollRestoration' in window.history) {
             window.history.scrollRestoration = 'manual';
         }
         window.addEventListener('hashchange', () => {
+            this.menuOpen = false;
             const new_page = this.get_page();
             if (new_page !== this.page) {
                 this.page = new_page;
-                // Scroll to the content anchor after rendering
-                setTimeout(() => {
-                    const anchor = document.getElementById('sf-content-anchor');
-                    if (anchor) {
-                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }, 0);
+                // Scroll to the content anchor after rendering. An empty hash is the way home, to the top.
+                if (window.location.hash) {
+                    setTimeout(() => this.scroll_to_content(), 0);
+                }
             }
         });
     }
 
+    firstUpdated() {
+        // Topbjælken er klæbende. Dens højde bruges som scroll-afstand i stylesheetet.
+        const bar = this.querySelector('.sf-topbar')!;
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--sf-bar-h', `${bar.getBoundingClientRect().height}px`);
+        }).observe(bar);
+    }
+
+    // Uden animation: i WebKit stoppede en glidende scroll for tidligt, når siden skiftede.
+    private scroll_to_content() {
+        document.getElementById('sf-content-anchor')?.scrollIntoView({ block: 'start' });
+    }
+
     on_nav_click(e: Event) {
         e.preventDefault();
-        const target = e.currentTarget as HTMLAnchorElement;
-        window.location.hash = target.getAttribute('href')!;
+        const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href')!;
+        this.menuOpen = false;
+        // Samme side: hashchange skifter ikke side, så der scrolles her.
+        if (href.slice(1) === this.page) {
+            this.scroll_to_content();
+        }
+        window.location.hash = href;
+    }
+
+    private go_home() {
+        window.location.hash = '';
+        window.scrollTo(0, 0);
     }
 
     private enterSite() {
@@ -139,21 +164,30 @@ export class sf_app extends LitElement {
         return html`
             <div class="sf-app">
                 <header class="sf-topbar">
-                    <h1 @click=${() => window.location.hash = ''}>
+                    <h1 @click=${() => this.go_home()}>
                         <img src="https://snesl.dk/media/7f3129d99fb471685992f9bb960868e0.png" alt="" class="sf-logo" />
                         Ved Verdens Ende
                     </h1>
-                    <span class="sf-topbar-date">28. - 31. juli 2027</span>
+                    <button class="sf-menu-btn" aria-controls="sf-menu" aria-expanded=${this.menuOpen ? 'true' : 'false'} @click=${() => this.menuOpen = !this.menuOpen}>Menu</button>
+                    <nav id="sf-menu" class="sf-nav ${this.menuOpen ? 'sf-open' : ''}">
+                        <ul>
+                            ${menu_items.map(render_menu)}
+                        </ul>
+                    </nav>
                 </header>
-                <img src="https://snesl.dk/media/65be6271bd54c5f4edb60ab6b6ccde9a.webp" alt="Festivalen Ved Verdens Ende, fra onsdag den 28. juli til lørdag den 31. juli 2027" class="sf-hero" />
-                <h2>Der Hvor Himlen Møder Jorden</h2>
+                <div class="sf-front">
+                    <img src="https://snesl.dk/media/65be6271bd54c5f4edb60ab6b6ccde9a.webp" alt="Festivalen Ved Verdens Ende, fra onsdag den 28. juli til lørdag den 31. juli 2027" class="sf-hero" />
+                    <div class="sf-lead">
+                        <div>
+                            <h2>Der hvor himlen møder jorden</h2>
+                            <p>28. - 31. juli 2027 på Møllevej 44 i Sandved</p>
+                        </div>
+                        ${this.page === 'tilmeld' ? '' : html`<a class="sf-btn" href="#tilmeld" @click=${this.on_nav_click}>Pris og tilmelding</a>`}
+                    </div>
+                </div>
                 <div id="sf-content-anchor"></div>
-                <nav class="sf-nav">
-                    <ul>
-                        ${menu_items.map(render_menu)}
-                    </ul>
-                </nav>
                     ${this.renderPage()}
+                <div class="sf-horizon" aria-hidden="true"><span></span><span></span></div>
                 <footer class="sf-footer">Ved Verdens Ende Festival 2027</footer>
             </div>
             ${this.showLanding ? html`

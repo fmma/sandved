@@ -40,7 +40,34 @@ All three come from Google Fonts and are linked in `index.html`.
 | Oswald | `--sf-font-sub` | Menu, dates, subheadings, footer |
 | Montserrat | `--sf-font-body` | Body text |
 
-Fredoka is also linked. Only the activity cards on the Tjanser page use it.
+## Font sizes
+
+The manual warns against many font sizes. The stylesheet has five, as CSS
+variables. Use them, and do not add a size.
+
+| Variable | Size | Use |
+|---|---|---|
+| `--sf-text-s` | 1rem | Menu, labels, notes, footer |
+| `--sf-text-m` | 1.15rem | Body text |
+| `--sf-text-l` | 1.4rem | Subheadings, buttons, the name in the top bar |
+| `--sf-text-xl` | 1.8rem | Page titles |
+| `--sf-text-xxl` | 2.3rem | The headline under the hero, the countdown |
+
+The pages that are hidden until their content is ready (the calendar on
+Tjanser, the activity cards, the programme table) still have sizes of their
+own.
+
+## Handmade details
+
+These carry the manual's "organic shapes and light vintage texture". All are
+drawn in CSS. No image file is needed.
+
+- Paper grain. `--sf-grain` is a small noise image. The page background and the `.sf-content` cards use it.
+- Brush stroke. `--sf-brush` is a `clip-path` with ragged ends, like the date banner on the poster. The countdown and the line under a page title use it.
+- Sun and hills. `.sf-horizon` above the footer draws a sun with rays behind two hills, as in the logo.
+- Uneven corners. A `.sf-content` card has a different radius in each corner.
+
+Keep the details few. The manual asks for a calm layout.
 
 ## Rules from the manual
 
@@ -59,17 +86,22 @@ Fredoka is also linked. Only the activity cards on the Tjanser page use it.
 
 ## Page structure
 
-`sf_app.ts` renders, from the top: a forest green bar with the logo, the name
-and the dates; the wide poster as the hero image; the tagline; the menu as a
-forest green band; the page; the footer. A page puts its text in a
-`.sf-content` card. A page that is only an image (the map, a poster) uses
-`.sf-content-special`.
+The structure follows the manual's principle layout for the website (page 6).
+`sf_app.ts` renders, from the top:
 
-The manual's principle layout for the website (page 6) has the menu in the top
-bar. Under the motif it has one headline, one short line of text and one gold
-button. The site differs on both points: the menu is a separate band under the
-hero, and the first view has no button.
+1. A forest green top bar with the logo and the name to the left and the menu to the right. The bar sticks to the top of the window. Below 900 px the menu folds into a "Menu" button.
+2. The wide poster as the hero image.
+3. One headline, one line with the dates and the address, and one gold button to Pris og tilmelding. The button is left out on that page.
+4. The page.
+5. The sun and the hills, then the footer.
+
+A page puts its text in a `.sf-content` card and starts with an `h3` title. A
+page that is only an image (the map, a poster) uses `.sf-content-special`.
+
+A menu click scrolls to the page content, below the sticky bar.
+`scroll-padding-top` on `html` holds the height of the bar, and `sf_app.ts`
+keeps the height up to date in `--sf-bar-h`.
 
 The hero image carries the festival name and the dates as part of the picture.
-Its `alt` text and the top bar repeat the dates as text. Update both when the
-poster changes.
+Its `alt` text and the line under the headline repeat the dates as text. Update
+both when the poster changes.

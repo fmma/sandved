@@ -14,10 +14,29 @@
     --sf-font-title: 'Anton', 'Oswald', 'Arial Narrow', sans-serif;
     --sf-font-sub: 'Oswald', 'Arial Narrow', sans-serif;
     --sf-font-body: 'Montserrat', 'Arial', sans-serif;
+    /* De fem skriftstørrelser. Brug dem i stedet for nye størrelser. */
+    --sf-text-s: 1rem;        /* Menu, etiketter, noter, sidefod */
+    --sf-text-m: 1.15rem;     /* Brødtekst */
+    --sf-text-l: 1.4rem;      /* Underoverskrifter, knapper, navnet i topbjælken */
+    --sf-text-xl: 1.8rem;     /* Sidetitler */
+    --sf-text-xxl: 2.3rem;    /* Forsidens overskrift, nedtælling */
+    /* Penselstrøg: flossede ender som datobåndet på plakaten. Bruges med clip-path. */
+    --sf-brush: polygon(
+        0.7em 0%, 22% 4%, 41% 0%, 63% 5%, 82% 1%, calc(100% - 0.3em) 3%,
+        calc(100% - 0.9em) 18%, 100% 30%, calc(100% - 0.6em) 46%, calc(100% - 0.1em) 60%, calc(100% - 0.8em) 76%, calc(100% - 0.2em) 90%,
+        calc(100% - 0.7em) 100%, 78% 96%, 57% 100%, 36% 95%, 17% 100%, 0.5em 97%,
+        0.9em 84%, 0em 70%, 0.6em 55%, 0.1em 40%, 0.8em 26%, 0.2em 12%);
+    /* Let papirkorn til de lyse flader */
+    --sf-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.32 0 0 0 0 0.23 0 0 0 0.75 -0.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 * {
     box-sizing: border-box;
+}
+/* Felter og knapper arver skriften, ellers bruger browseren sin egen */
+button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
 }
 
 h1 {
@@ -26,26 +45,27 @@ h1 {
     gap: 0.5em;
     margin: 0;
     font-family: var(--sf-font-sub);
-    font-size: 1.4rem;
+    font-size: var(--sf-text-l);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--sf-cream);
     cursor: pointer;
 }
 h2 {
-    font-family: var(--sf-font-sub);
-    font-size: 1.1rem;
+    margin: 0;
+    font-family: var(--sf-font-title);
+    font-size: var(--sf-text-xxl);
     font-weight: 400;
-    margin: 1em 0 0 0;
-    color: var(--sf-green);
-    letter-spacing: 0.25em;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    text-align: center;
+    color: var(--sf-forest);
 }
 h3 {
     font-family: var(--sf-font-title);
-    font-size: 1.8rem;
+    font-size: var(--sf-text-xl);
     font-weight: 400;
     margin: 0.5em 0 0.2em 0;
     color: var(--sf-forest);
@@ -54,14 +74,10 @@ h3 {
 }
 h4 {
     font-family: var(--sf-font-sub);
-    font-size: 1.25em;
+    font-size: var(--sf-text-l);
     font-weight: 700;
     letter-spacing: 0.02em;
     margin: 1.6em 0 0.4em 0;
-}
-@media (max-width: 600px) {
-    h1 { font-size: 1.1rem; }
-    h2 { font-size: 0.9rem; letter-spacing: 0.18em; }
 }
 .sf-app {
     position: relative;
@@ -74,7 +90,7 @@ h4 {
 }
 
 body {
-    background: var(--sf-cream);
+    background: var(--sf-cream) var(--sf-grain);
     color: var(--sf-forest);
 }
 
@@ -86,36 +102,79 @@ a:focus {
     color: var(--sf-forest);
 }
 
+/* Topbjælken klæber til toppen, så menuen altid er ved hånden. */
 .sf-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
     align-self: stretch;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1em;
-    padding: 0.6em 1.2em;
+    gap: 0.2em 1em;
+    padding: 0.5em 1.2em;
     background: var(--sf-forest);
 }
-.sf-topbar-date {
+.sf-menu-btn {
+    display: none;
+    padding: 0.35em 0.9em;
     font-family: var(--sf-font-sub);
-    font-size: 1.1rem;
-    letter-spacing: 0.06em;
+    font-size: var(--sf-text-s);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--sf-gold);
-}
-@media (max-width: 600px) {
-    .sf-topbar { padding: 0.5em 0.8em; }
-    .sf-topbar-date { font-size: 0.9rem; }
+    color: var(--sf-forest);
+    background: var(--sf-gold);
+    border: none;
+    border-radius: 0.3em;
+    cursor: pointer;
 }
 .sf-logo {
-    height: 2.4em;
+    height: 2em;
     width: auto;
+}
+.sf-front {
+    width: 100%;
+    max-width: 900px;
 }
 .sf-hero {
     display: block;
     width: 100%;
-    max-width: 900px;
     height: auto;
+}
+/* Én overskrift, én linje tekst og én knap under motivet */
+.sf-lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em 2em;
+    padding: 1.2em 1em 0 1em;
+}
+.sf-lead p {
+    margin: 0.4em 0 0 0;
+    font-size: var(--sf-text-m);
+}
+@media (max-width: 600px) {
+    .sf-lead .sf-btn { flex: 1 1 100%; text-align: center; }
+}
+.sf-btn {
+    display: inline-block;
+    padding: 0.6em 1.6em;
+    font-family: var(--sf-font-sub);
+    font-size: var(--sf-text-l);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--sf-forest);
+    background: var(--sf-gold);
+    border-radius: 0.3em;
+    transition: background 0.2s;
+}
+.sf-btn:hover,
+.sf-btn:focus {
+    color: var(--sf-forest);
+    background: var(--sf-wheat);
 }
 .sf-logo-inline {
     display: block;
@@ -140,18 +199,62 @@ a:focus {
     margin: 0 0 1em 0;
     padding: 0.4em 0;
     font-family: var(--sf-font-title);
-    font-size: 2em;
+    font-size: var(--sf-text-xxl);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.06em;
     text-align: center;
     text-transform: uppercase;
     color: var(--sf-cream);
     background: var(--sf-forest);
-    border-radius: 0.3em;
+    clip-path: var(--sf-brush);
+    transform: rotate(-1deg);
+}
+@media (max-width: 600px) {
+    .sf-countdown { font-size: var(--sf-text-xl); }
+}
+@media (max-width: 350px) {
+    .sf-countdown { font-size: var(--sf-text-l); }
+}
+/* Sol og bakker over sidefoden, som i logoet */
+.sf-horizon {
+    position: relative;
+    align-self: stretch;
+    height: 11em;
+    margin-top: 3em;
+    overflow: hidden;
+}
+/* Solen og strålerne. Masken lader strålerne tone ud. */
+.sf-horizon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% calc(100% - 2.8em), var(--sf-gold) 0 3.2em, transparent calc(3.2em + 1px)),
+        repeating-conic-gradient(from -90deg at 50% calc(100% - 2.8em), transparent 0 6deg, #e5b56a66 6deg 12deg);
+    -webkit-mask-image: radial-gradient(circle 8em at 50% calc(100% - 2.8em), #000 45%, transparent 100%);
+    mask-image: radial-gradient(circle 8em at 50% calc(100% - 2.8em), #000 45%, transparent 100%);
+}
+/* To bakker foran solen. De er elementer med border-radius: en flad ellipse i en gradient får en hakket kant. */
+.sf-horizon span {
+    position: absolute;
+    border-radius: 50%;
+}
+.sf-horizon span:first-child {
+    left: -14%;
+    bottom: -4.6em;
+    width: 80%;
+    height: 9.2em;
+    background: var(--sf-green);
+}
+.sf-horizon span:last-child {
+    left: 30%;
+    bottom: -3.4em;
+    width: 84%;
+    height: 6.8em;
+    background: var(--sf-forest);
 }
 .sf-footer {
     align-self: stretch;
-    margin-top: 3em;
     padding: 1.2em 1em;
     font-family: var(--sf-font-sub);
     letter-spacing: 0.12em;
@@ -199,33 +302,24 @@ a:focus {
     .sf-task-list { columns: 1; -webkit-columns: 1; }
 }
 
-.sf-nav {
-    margin: 1.2em 0 0 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    background: var(--sf-forest);
-    z-index: 1;
-}
 .sf-nav ul {
     list-style: none;
-    padding: 0.5em;
+    padding: 0;
     margin: 0;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4em;
-    max-width: 1100px;
+    justify-content: flex-end;
+    gap: 0.2em;
 }
 .sf-nav li {
     display: flex;
 }
 .sf-nav a {
     display: block;
-    padding: 0.45em 1em;
+    padding: 0.45em 0.9em;
     font-family: var(--sf-font-sub);
-    font-size: 1.05em;
+    font-size: var(--sf-text-s);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sf-cream);
@@ -245,11 +339,25 @@ a:focus {
     background: var(--sf-gold);
     color: var(--sf-forest);
 }
-@media (max-width: 700px) {
-    .sf-nav a {
-        font-size: 0.95em;
-        padding: 0.5em 0.8em;
+/* Smal skærm: menuen foldes ud under topbjælken med knappen "Menu" */
+@media (max-width: 900px) {
+    .sf-topbar { padding: 0.5em 0.8em; }
+    h1 { font-size: var(--sf-text-s); }
+    .sf-logo { height: 2.4em; }
+    .sf-menu-btn { display: block; }
+    .sf-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 0.3em 0.8em 0.8em 0.8em;
+        background: var(--sf-forest);
+        border-top: 1px solid var(--sf-green);
     }
+    .sf-nav.sf-open { display: block; }
+    .sf-nav ul { flex-direction: column; }
+    .sf-nav a { flex: 1 1 auto; padding: 0.7em 0.8em; }
 }
 .sf-subnav {
     margin: 0 0 0 0;
@@ -273,7 +381,7 @@ a:focus {
 .sf-subnav a {
     display: block;
     padding: 0.7em 1.3em;
-    font-size: 0.8em;
+    font-size: var(--sf-text-s);
     font-weight: 600;
     color: var(--sf-green);
     text-decoration: none;
@@ -292,7 +400,6 @@ a:focus {
         padding: 0.5em 0;
     }
     .sf-subnav a {
-        font-size: 1em;
         padding: 0.7em 1em;
     }
 }
@@ -357,12 +464,13 @@ a:focus {
 .sf-content {
     margin: 2em 0.75em 0 0.75em;
     padding: 2em 1.5em;
-    background: var(--sf-paper);
+    background: var(--sf-paper) var(--sf-grain);
     border: 2px solid var(--sf-green);
-    border-radius: 1em;
+    /* Ujævne hjørner, så kortet ser håndtegnet ud */
+    border-radius: 1.6em 1.1em 1.9em 1.2em / 1.2em 1.8em 1.1em 1.7em;
     max-width: 600px;
     min-height: 200px;
-    font-size: 1.15em;
+    font-size: var(--sf-text-m);
     color: var(--sf-forest);
     z-index: 1;
     position: relative;
@@ -376,7 +484,7 @@ sf-program, sf-merch, sf-map, sf-tjanser {
 .sf-content-special {
     margin-top: 2em;
     min-height: 200px;
-    font-size: 1.15em;
+    font-size: var(--sf-text-m);
     transition: box-shadow 0.2s;
     z-index: 1;
     position: relative;
@@ -389,18 +497,34 @@ sf-program, sf-merch, sf-map, sf-tjanser {
 }
 .sf-content h3 {
     margin-top: 0;
-    padding-bottom: 0.15em;
-    border-bottom: 3px solid var(--sf-gold);
+}
+.sf-content h3::after {
+    content: '';
+    display: block;
+    height: 0.18em;
+    margin-top: 0.12em;
+    background: var(--sf-gold);
+    clip-path: var(--sf-brush);
+}
+.sf-content [id] {
+    scroll-margin-top: 1rem;
 }
 .sf-content p {
     margin-bottom: 0;
     line-height: 1.6;
 }
-html, body {
-    overflow-x: hidden !important;
-    width: 100vw;
-    max-width: 100vw;
-    position: relative;
+html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    /* Plads til den klæbende topbjælke, når der scrolles til et anker */
+    scroll-padding-top: var(--sf-bar-h, 4rem);
+}
+/* clip, ikke hidden: hidden gør body til en scroll-beholder, og så klæber topbjælken ikke */
+body {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 .sf-program-table {
     width: 90%;
@@ -506,7 +630,7 @@ html, body {
     font-size: 1em;
     font-weight: bold;
     border: none;
-    border-radius: 0.5em;
+    border-radius: 0.3em;
     padding: 0.5em 1.2em;
     margin: 0.3em 0.3em 0 0;
     cursor: pointer;
@@ -885,24 +1009,23 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 
-/* Add to your CSS file */
 .sf-content button {
     background: var(--sf-gold);
     color: var(--sf-forest);
-    font-size: 1.2em;
-    font-weight: bold;
+    font-family: var(--sf-font-sub);
+    font-size: var(--sf-text-l);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     border: none;
-    border-radius: 0.5em;
-    padding: 0.6em 2em;
+    border-radius: 0.3em;
+    padding: 0.6em 1.6em;
     margin-top: 1em;
     cursor: pointer;
-    box-shadow: 0 2px 8px #39513a40;
-    transition: background 0.2s, transform 0.1s;
+    transition: background 0.2s;
 }
 .sf-content button:hover,
 .sf-content button:focus {
     background: var(--sf-wheat);
-    transform: scale(1.04);
     outline: none;
 }
 
@@ -913,7 +1036,6 @@ input[type="search"]::-webkit-search-cancel-button {
     box-sizing: border-box;
     margin: 1em 0 2em 0;
     padding: 0.5em;
-    font-size: 1.1em;
     border: 2px solid var(--sf-green);
     border-radius: 0.5em;
     background: var(--sf-paper);
@@ -927,7 +1049,6 @@ input[type="search"]::-webkit-search-cancel-button {
 @media (max-width: 500px) {
     .sf-content input[type="file"] {
         max-width: 98vw;
-        font-size: 1em;
     }
 }
 .sf-content input[type="file"]:hover,
@@ -949,7 +1070,6 @@ input[type="search"]::-webkit-search-cancel-button {
     margin: 1em 0;
     padding: 1em 1.2em;
     box-shadow: 0 2px 8px #39513a20;
-    font-size: 1.1em;
     color: var(--sf-forest);
     transition: box-shadow 0.2s, border-color 0.2s;
 }
@@ -970,7 +1090,6 @@ input[type="search"]::-webkit-search-cancel-button {
     box-sizing: border-box;
     margin: 0.5em 0 1.5em 0;
     padding: 1em;
-    font-size: 1.1em;
     border: 2px solid var(--sf-green);
     border-radius: 0.5em;
     background: var(--sf-paper);
@@ -992,7 +1111,6 @@ input[type="search"]::-webkit-search-cancel-button {
     box-sizing: border-box;
     margin: 0.5em 0 1em 0;
     padding: 0.8em 1em;
-    font-size: 1.1em;
     border: 2px solid var(--sf-green);
     border-radius: 0.5em;
     background: var(--sf-paper);
@@ -1010,7 +1128,6 @@ input[type="search"]::-webkit-search-cancel-button {
 .sf-content .checkbox-label {
     display: inline-flex;
     align-items: center;
-    font-size: 1.1em;
     margin: 0.5em 0 1em 0;
     gap: 0.5em;
 }
@@ -1053,7 +1170,7 @@ input[type="search"]::-webkit-search-cancel-button {
     right: 0;
     bottom: 0;
     display: block;
-    font-family: 'Montserrat', 'Arial', sans-serif;
+    font-family: var(--sf-font-body);
     text-align: center;
     background: rgba(0,0,0,0.01);
     overflow-y: scroll;
@@ -1161,7 +1278,7 @@ input[type="search"]::-webkit-search-cancel-button {
     transform: translate(-50%, -50%);
     background: var(--sf-gold);
     color: var(--sf-forest);
-    font-size: 1.4em;
+    font-size: var(--sf-text-l);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -1191,7 +1308,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .sf-enter-btn {
     background: var(--sf-gold);
     color: var(--sf-forest);
-    font-size: 1.5em;
+    font-size: var(--sf-text-l);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     border: none;
@@ -1223,6 +1340,11 @@ sf-intro {
 }
 .sf-intro-thread {
     cursor: pointer;
+}
+/* Luft under det, tråden ruller frem på en lille skærm */
+.sf-intro-msg,
+sf-intro .sf-enter-btn {
+    scroll-margin-bottom: 1.5rem;
 }
 .sf-intro-msg {
     display: flex;
@@ -1288,7 +1410,7 @@ sf-intro {
 }
 .sf-intro-who {
     font-family: var(--sf-font-sub);
-    font-size: 0.95em;
+    font-size: var(--sf-text-s);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--sf-green);
@@ -1300,7 +1422,7 @@ sf-intro {
 .sf-intro-text {
     position: relative;
     margin: 0.3em 0 0 0;
-    font-size: 1.2em;
+    font-size: var(--sf-text-m);
     line-height: 1.45;
 }
 .sf-intro-rest {
@@ -1336,8 +1458,13 @@ sf-intro {
 @media (max-width: 500px) {
     .sf-intro-msg { gap: 0.8em; }
     .sf-intro-portrait { flex-basis: 5em; }
-    .sf-intro-who { font-size: 0.85em; }
-    .sf-intro-text { font-size: 1em; }
+}
+.sf-song-chords {
+    font-size: var(--sf-text-xxl);
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-align: center;
+    color: var(--sf-terracotta);
 }
 .sf-song-archive {
     margin-top: 2.5em;
@@ -1349,7 +1476,6 @@ sf-intro {
     cursor: pointer;
     color: var(--sf-green);
     font-weight: bold;
-    font-family: 'Montserrat', 'Arial', sans-serif;
     list-style: none;
     padding: 0.3em 0;
 }
