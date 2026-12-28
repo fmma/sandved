@@ -3,6 +3,7 @@ import { customElement, state } from 'lit/decorators.js';
 import './sf_about.js';
 import './sf_archive.js';
 import './sf_feedback.js';
+import './sf_intro.js';
 import './sf_media.js';
 import './sf_map.js';
 import './sf_program.js';
@@ -36,6 +37,10 @@ export class sf_app extends LitElement {
 
     @state()
     private showLanding: boolean = !window.location.hash;
+
+    // Forsiden har to trin: først videoen, så arbejdsgruppens beskedtråd.
+    @state()
+    private landingStep: 'video' | 'intro' = 'video';
 
     @state()
     private videoPlaying: boolean = false;
@@ -75,6 +80,12 @@ export class sf_app extends LitElement {
             this.showLanding = false;
             window.scrollTo(0, 0);
         }, 1000);
+    }
+
+    private showIntro() {
+        (this.querySelector('.sf-landing-video') as HTMLVideoElement | null)?.pause();
+        this.landingStep = 'intro';
+        this.querySelector('.sf-landing')?.scrollTo(0, 0);
     }
 
     private playVideo() {
@@ -150,6 +161,9 @@ export class sf_app extends LitElement {
                     <div class="sf-curtain sf-curtain-left"></div>
                     <div class="sf-curtain sf-curtain-right"></div>
                     <div class="sf-landing-content">
+                        ${this.landingStep === 'intro' ? html`
+                        <sf-intro @sf-enter=${() => this.enterSite()}></sf-intro>
+                        ` : html`
                         <div class="sf-video-container" @click=${() => this.handleVideoClick()}>
                             <video loop playsinline class="sf-landing-video"
                                 @ended=${() => this.videoPlaying = false}
@@ -163,7 +177,8 @@ export class sf_app extends LitElement {
                                 </button>
                             ` : ''}
                         </div>
-                        <button class="sf-enter-btn" @click=${() => this.enterSite()}>Kom ind</button>
+                        <button class="sf-enter-btn" @click=${() => this.showIntro()}>Kom ind</button>
+                        `}
                     </div>
                 </div>
             ` : ''}`;

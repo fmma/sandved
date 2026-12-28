@@ -44,8 +44,12 @@ maps the URL hash to a component in `renderPage()`. The hash is `#page` or
 `#page:anchor`. The part after the colon is an element id on the page, as in
 `#praktisk:q2`.
 
-A visit without a hash first shows the intro overlay, with the festival video
-and a button that opens the site. A URL with a hash skips the overlay.
+A visit without a hash first shows the intro overlay. The overlay has two
+steps: the festival video, then the quotes of the working group, typed out as
+a message thread (`src/sf_intro.ts`). Each step ends with a "Kom ind" button,
+and the second one opens the site. A URL with a hash skips the overlay.
+`src/arbejdsgruppe.ts` holds the working group's names, contact details,
+quotes and card images, for the thread and for the Kontakt page.
 
 A new page needs four things: the component file, an import in `sf_app.ts`, a
 case in `renderPage()` and an entry in `menu_items`. A page that is not ready
