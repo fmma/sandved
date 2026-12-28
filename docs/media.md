@@ -74,6 +74,7 @@ copy with `python3 -m http.server`.
 | `bb447ee0f2d32d6358d88b26b2695bc6.mp4` | Intro overlay | Festival video 2027, 720p |
 | `8d8fdc888479fe8d3e9189d4b916c4f2.webp` | Kort | Map of the grounds 2027 |
 | `fcd71a73dc46e14931abb0c096ac8cde.webp` | Praktisk info | Route to the parking at Møllevej 52 |
+| `card` in `src/sf_contact.ts` | Kontakt | One card for each member of the working group |
 | `5a423b285b69157619ee20c55ebf18fb.png` | Kontakt | Road sign |
 
 The pages in `pending_pages` still reference their images from 2026.

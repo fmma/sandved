@@ -130,6 +130,12 @@ a:focus {
     border-radius: 1em;
     border: 2px solid var(--sf-green);
 }
+.sf-person-card {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1em;
+}
 .sf-countdown {
     margin: 0 0 1em 0;
     padding: 0.4em 0;
