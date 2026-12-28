@@ -2,13 +2,8 @@
 
 Website for the Ved Verdens Ende festival in Sandved.
 
-## Branches
-
-| Branch | Description |
-|--------|-------------|
-| `main` | Current year (2026) |
-| `2025` | 2025 festival website before the event |
-| `2025-feedback` | 2025 festival website after the event (with feedback form enabled) |
+`main` holds the site for the coming festival, 28. - 31. juli 2027. Earlier
+years are kept on branches, see [docs/release.md](docs/release.md).
 
 ## Development
 
@@ -19,33 +14,16 @@ npm run dev
 
 The dev server runs at http://localhost:3000
 
-## Deployment
-
-### Changing the URL base
-
-The site is deployed to a year-specific subdirectory (e.g., `/2026/`). To change this:
-
-1. Edit `package.json` and update the `release` scripts:
-
-```json
-"release": "vite build --base https://vedverdensende.dk/YEAR/ && scp -r build/* fmadsen@foadell:/home/fmadsen/www_root/domains/vedverdensende.dk/YEAR/",
-"release-web": "vite build --base https://vedverdensende.dk/YEAR/ && scp -r build/* fmadsen@foadell-web:/home/fmadsen/www_root/domains/vedverdensende.dk/YEAR/"
-```
-
-Replace `YEAR` with the desired year (e.g., `2026`, `2027`).
-
-### Running a release
-
 ```bash
-npm run release
+npm test
 ```
 
-This builds the site with the correct base URL and uploads it to the server via scp.
+`npm test` runs the typecheck and a production build. CI runs the same on
+every push.
 
-## Project Structure
+## Documentation
 
-- `src/sf_app.ts` - Main app component with routing
-- `src/sf_*.ts` - Individual page components
-- `src/tjanser/*.ts` - Task/duty card components
-- `public/` - Static assets
-- `vite.config.mts` - Vite configuration
+- [AGENTS.md](AGENTS.md). How the site is built, the conventions, and how to verify a change. Written for coding agents, and it is the place to start for a person too.
+- [docs/design.md](docs/design.md). Colours, fonts and layout rules.
+- [docs/media.md](docs/media.md). How images and video are hosted.
+- [docs/release.md](docs/release.md). Release, yearly rollover and archive branches.
