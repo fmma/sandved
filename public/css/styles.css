@@ -312,6 +312,17 @@ a:focus {
 .sf-fb-link .sf-fb-icon {
     color: var(--sf-gold);
 }
+/* Knap med ikon i fuld bredde. Teksten må brydes på en smal skærm. */
+.sf-fb-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin-top: 1.2em;
+    padding: 0.6em 1em;
+    text-align: center;
+    white-space: normal;
+}
 .sf-map {
     display: block;
     margin: 1em auto 0 auto;
