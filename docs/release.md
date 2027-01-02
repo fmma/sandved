@@ -47,5 +47,6 @@ The content comes from the working group's doc for the year (see "Content" in
 | Branch | Content |
 |---|---|
 | `main` | The site for the coming festival |
+| `2026` | The 2026 site, released to `/2026` |
 | `2025` | The 2025 site before the festival, released to `/2025` |
 | `2025-feedback` | The 2025 site after the festival, with the feedback form |
