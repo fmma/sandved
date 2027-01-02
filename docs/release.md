@@ -38,9 +38,10 @@ The content comes from the working group's doc for the year (see "Content" in
 
 ## Switch to the root
 
-1. Archive the previous year. Create the branch `<previous year>` at the last commit of that year's site. On that branch, set both `release` scripts to `/<previous year>` and run the release from the branch. The directory `/<previous year>/` on the server still holds the old test site of that year, and the release overwrites it.
+1. Archive the previous year. Create the branch `<previous year>` at the last commit of that year's site. On that branch, set both `release` scripts to `/<previous year>` and run the release from the branch. The directory `/<previous year>/` on the server still holds the redirect page and the old test files of that year, and the release overwrites them.
 2. On `main`, set both `release` scripts and `og:url` to the site root.
 3. Release `main`.
+4. Redirect the test path. Copy `docs/redirect.html` to `/<year>/index.html` on the server: `scp docs/redirect.html fmadsen@foadell:/home/fmadsen/www_root/domains/vedverdensende.dk/<year>/index.html`. An old link to the test site then opens the site root, and not a copy that no longer follows the site.
 
 ## Branches
 
